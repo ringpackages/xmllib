@@ -1,0 +1,1062 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>XMLLib documentation</title>
+<base href="../"><link rel="stylesheet" href="assets/style.css"><style>
+@page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+:root { --side: 0px; }
+html { scroll-padding-top: 0; font-size: 15px; }
+body { background: #fff; color: #1e2030; font-size: 15px; line-height: 1.55; }
+main { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+article { max-width: none !important; }
+.part { break-before: page; }
+.part h1 { break-after: avoid; }
+@page cover { size: A4; margin: 0; }
+.cover { page: cover; width: 210mm; height: 296.5mm; overflow: hidden; margin: 0; padding: 0; background: #0f0a30; }
+.cover svg { display: block; width: 210mm; height: 296.5mm; }
+.doc-contents { break-before: page; }
+.doc-contents h2 { margin-top: 18px; font-size: 18px; border: 0; }
+.doc-contents ol { margin: 4px 0 0 0; padding: 0; list-style: none; columns: 2; column-gap: 24px; }
+.doc-contents li { break-inside: avoid; }
+.anchor, .copy, .copy-btn, button { display: none !important; }
+pre { white-space: pre-wrap !important; word-break: break-word; font-size: 11.5px !important; max-height: none !important; overflow: visible !important; }
+pre code { white-space: pre-wrap !important; }
+.tablewrap { overflow: visible !important; border: 1px solid #d9dcea; }
+table { width: 100% !important; max-width: 100% !important; table-layout: auto; font-size: 12.5px; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+th, td { word-break: normal; overflow-wrap: break-word; min-width: 0; }
+td:first-child, th:first-child { hyphens: none; }
+td code, th code, td pre { white-space: pre-wrap !important; word-break: normal; overflow-wrap: break-word; }
+.gallery { display: block !important; margin: 10px 0 !important; }
+.item { display: block !important; break-inside: auto; margin: 0 0 16px; box-shadow: none !important; overflow: visible !important; }
+.item .pic { display: block !important; text-align: center; min-height: 0 !important; padding: 12px !important; }
+.item .pic img { max-height: 170px !important; width: auto; box-shadow: 0 1px 4px rgba(0,0,0,.25) !important; }
+.item .info { padding: 10px 14px 12px; }
+.item details { display: block; margin-top: 8px; }
+.item details summary { display: none; }
+.item .pic, .item .info h3, .item .info p, .item .run { break-inside: avoid; break-after: avoid; }
+img { max-width: 100%; break-inside: avoid; }
+figure, .shot { break-inside: avoid; }
+h1, h2, h3 { break-after: avoid; }
+.callout { break-inside: avoid; }
+/* the closing Next / Where to go next section is small, so that it stays on the page of the text before it */
+article h2[id$='-next'], article h2[id$='-where-to-go-next'] { font-size: 1.15rem; margin: 22px 0 6px; padding-top: 0; }
+article h2[id$='-next']::before, article h2[id$='-where-to-go-next']::before { margin-bottom: 10px; }
+.code.keep { break-inside: avoid; }
+.code .bar { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+.stattable th { font-size: 8.5px !important; letter-spacing: 0 !important; word-break: normal !important; overflow-wrap: normal !important; text-align: center; }
+.stattable td { font-size: 17px; text-align: center; }
+/* nothing may be wider than the page: one wide element makes the browser shrink every page of the PDF */
+pre, pre code, #p-api td code, #p-api td { overflow-wrap: anywhere !important; word-break: break-word; }
+h1, h2, h3, h4 { overflow-wrap: anywhere; word-break: break-word; }
+.apipart h1 { font-size: 22px; }
+.doc-contents li, .doc-contents a { overflow-wrap: anywhere; }
+#p-api td:last-child code { white-space: pre-wrap; }
+.apipart table { font-size: 10px; }
+.apipart table.api td:first-child, .apipart table.api th:first-child { width: 38mm; min-width: 38mm; }
+.apipart td code, .apipart th code, .apipart p code, .apipart summary code { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+.apipart td code { color: #2a2160; }
+.apipart tr, .apipart td, .apipart th { background: none !important; }
+.apipart .tablewrap { border: 0 !important; border-top: 1px solid #d9dcea !important; border-radius: 0 !important; box-shadow: none !important; }
+.apipart .chips { font-size: 9.5px; line-height: 1.35; }
+.apipart details.cls { margin: 0 0 6px; }
+.apipart details.cls > summary { font-size: 13px; font-weight: 700; margin: 12px 0 2px; border-top: 1px solid #d9dcea; padding-top: 6px; break-after: avoid; list-style: none; }
+.apipart h4 { margin: 8px 0 3px; font-size: 11px; break-after: avoid; }
+.apipart p { margin: 2px 0; font-size: 10.5px; }
+.cardtable td.cardname { width: 32%; font-weight: 600; }
+.cards { display: block !important; }
+.cards .card { display: block !important; margin: 2px 0; padding: 2px 0; box-shadow: none !important; border: 0 !important; background: none !important; }
+.hero .btns { display: none; }
+.pager, footer.site { display: none !important; }
+.plaincover { height: 296.5mm; box-sizing: border-box; padding: 90mm 24mm 0; color: #fff; background: linear-gradient(160deg,#0f0a30,#271a72 55%,#4a31b8); }
+.plaincover h1 { font-size: 46px; margin: 0 0 8px; color: #fff; border: 0; }
+.plaincover p { font-size: 20px; margin: 0 0 24px; color: #cfd3ff; }
+.plaincover small { font-size: 13px; color: #aab; }
+</style></head><body>
+<section class="cover"><div class="plaincover"><h1>XMLLib</h1><p>XML builder and parser for Ring</p><small>Build and parse XML documents in pure Ring: XMLWriter, XMLNode, XPath-like queries and quick functions</small></div></section>
+<section class="doc-contents"><h1>Contents</h1><h2>Start</h2><ol><li><a href="#p-index">Overview</a></li><li><a href="#p-getting-started">Getting started</a></li><li><a href="#p-examples">Usage examples</a></li><li><a href="#p-samples">Samples</a></li></ol><h2>API reference</h2><ol><li><a href="#p-api-functions">Functions and XMLParser</a></li><li><a href="#p-api-xmlwriter">XMLWriter</a></li><li><a href="#p-api-xmlnode">XMLNode</a></li></ol></section>
+<main><section class="part" id="p-index"><article>
+
+<h2 id="p-index-introduction">Introduction<a class="anchor" href="#p-index-introduction">#</a></h2>
+<p>XMLLib is a pure Ring library for building and parsing XML documents.</p>
+<p>It requires no external dependencies and works on Windows, Linux, and macOS.</p>
+<h2 id="p-index-features">Features<a class="anchor" href="#p-index-features">#</a></h2>
+<ul><li>Build XML documents with the <code>XMLWriter</code> class</li><li>Parse XML strings and files into a tree of <code>XMLNode</code> objects (<code>xmlParse()</code>, <code>xmlParseFile()</code> or the <code>XMLParser</code> class)</li><li>Navigate the tree: child elements by tag, by index, first/last child</li><li>Deep search by tag name, attribute value, or text content</li><li>XPath-like queries (simplified subset)</li><li>Pretty-printed output with configurable indentation</li><li>XML declaration and processing instructions</li><li>CDATA sections and comments</li><li>Namespace-prefixed elements with <code>xmlns</code> declarations</li><li>Attribute handling (get, set, remove, check)</li><li>Escaping and unescaping of the five standard XML entities</li><li>Save to file and load from file</li><li>Convert XML to Ring lists and back</li><li>Modify parsed trees (add/remove children, change text, update attributes)</li><li>Tree visualization for debugging</li></ul>
+<h2 id="p-index-where-to-go-next">Where to go next<a class="anchor" href="#p-index-where-to-go-next">#</a></h2>
+<ul><li><a href="#p-getting-started">Getting started</a>: install, the first documents and the quick functions.</li><li><a href="#p-examples">Usage examples</a>: configuration, data exchange, RSS, SOAP, modify and search.</li><li><a href="#p-samples">Samples</a>: the 22 programs of the package.</li><li>API reference: <a href="#p-api-functions">Functions and XMLParser</a>, <a href="#p-api-xmlwriter">XMLWriter</a>, <a href="#p-api-xmlnode">XMLNode</a>.</li></ul>
+<h2 id="p-index-license">License<a class="anchor" href="#p-index-license">#</a></h2>
+<p>MIT License.</p>
+<div class="pager"><span></span><a class="next" href="#p-getting-started"><small>Next</small>Getting started</a></div>
+<footer class="site">XMLLib - XML for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-getting-started"><article>
+<h1>Getting started</h1><p class="lead">Install the package, see what it makes and build and parse the first documents.</p>
+<h2 id="p-getting-started-install">Install<a class="anchor" href="#p-getting-started-install">#</a></h2>
+<p>Install the package with <strong>RingPM</strong>, the Ring package manager, in one step:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>ringpm install xmllib from ringpackages</code></pre></div>
+<h2 id="p-getting-started-screen-shots">Screen shots<a class="anchor" href="#p-getting-started-screen-shots">#</a></h2>
+<figure class="shot"><img src="img/xmllib_shot1.png" alt="Screen Shot 1"><figcaption>Screen Shot 1</figcaption></figure>
+<figure class="shot"><img src="img/xmllib_shot2.png" alt="Screen Shot 2"><figcaption>Screen Shot 2</figcaption></figure>
+<h2 id="p-getting-started-quick-start">Quick start<a class="anchor" href="#p-getting-started-quick-start">#</a></h2>
+<h2 id="p-getting-started-build-xml">Build XML<a class="anchor" href="#p-getting-started-build-xml">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">addDeclaration</span>()
+oXml.<span class="f">startElement</span>(<span class="s">"person"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"name"</span>, <span class="s">"Adam"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"age"</span>, <span class="s">"30"</span>)
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">save</span>(<span class="s">"person.xml"</span>)</code></pre></div>
+<h2 id="p-getting-started-parse-xml">Parse XML<a class="anchor" href="#p-getting-started-parse-xml">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+oRoot = xmlParseFile(<span class="s">"person.xml"</span>)
+? oRoot.<span class="f">child</span>(<span class="s">"name"</span>).<span class="f">text</span>()     <span class="c"># Output: Adam</span>
+? oRoot.<span class="f">child</span>(<span class="s">"age"</span>).<span class="f">text</span>()      <span class="c"># Output: 30</span></code></pre></div>
+<h2 id="p-getting-started-quick-functions">Quick Functions<a class="anchor" href="#p-getting-started-quick-functions">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># Quick XML string</span>
+cXml = quickXML(<span class="s">"person"</span>, [[<span class="s">"name"</span>, <span class="s">"Adam"</span>], [<span class="s">"age"</span>, <span class="s">"30"</span>]])
+
+<span class="c"># Quick XML file</span>
+quickXMLFile(<span class="s">"person.xml"</span>, <span class="s">"person"</span>, [[<span class="s">"name"</span>, <span class="s">"Adam"</span>], [<span class="s">"age"</span>, <span class="s">"30"</span>]])
+
+<span class="c"># Parse string</span>
+oRoot = xmlParse(<span class="s">"&lt;root&gt;&lt;item&gt;Hello&lt;/item&gt;&lt;/root&gt;"</span>)
+
+<span class="c"># Parse file</span>
+oRoot = xmlParseFile(<span class="s">"person.xml"</span>)
+
+<span class="c"># Escape/Unescape</span>
+? xmlEscape(<span class="s">"Tom &amp; Jerry &lt;2&gt;"</span>)       <span class="c"># Output: Tom &amp;amp; Jerry &amp;lt;2&amp;gt;</span>
+? xmlUnescape(<span class="s">"Tom &amp;amp; Jerry"</span>)     <span class="c"># Output: Tom &amp; Jerry</span>
+
+<span class="c"># XML to Ring list and back</span>
+aData = xmlToList(<span class="s">"&lt;root&gt;&lt;item&gt;Hello&lt;/item&gt;&lt;/root&gt;"</span>)
+cXml = listToXML(aData)              <span class="c"># Output: &lt;root&gt;&lt;item&gt;Hello&lt;/item&gt;&lt;/root&gt;</span></code></pre></div>
+<div class="pager"><a href="#p-index"><small>Previous</small>Overview</a><a class="next" href="#p-examples"><small>Next</small>Usage examples</a></div>
+<footer class="site">XMLLib - XML for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-examples"><article>
+<h1>Usage examples</h1><p class="lead">A configuration file, data exchange, an RSS feed, a SOAP message, parse and modify, search and filter.</p>
+<h2 id="p-examples-example-1-configuration-file">Example 1: Configuration File<a class="anchor" href="#p-examples-example-1-configuration-file">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># Write config</span>
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">addDeclaration</span>()
+oXml.<span class="f">startElement</span>(<span class="s">"config"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"host"</span>, <span class="s">"localhost"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"port"</span>, <span class="s">"8080"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"debug"</span>, <span class="s">"false"</span>)
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">save</span>(<span class="s">"config.xml"</span>)
+
+<span class="c"># Read config</span>
+oConf = xmlParseFile(<span class="s">"config.xml"</span>)
+cHost = oConf.<span class="f">child</span>(<span class="s">"host"</span>).<span class="f">text</span>()
+cPort = oConf.<span class="f">child</span>(<span class="s">"port"</span>).<span class="f">text</span>()</code></pre></div>
+<h2 id="p-examples-example-2-data-exchange">Example 2: Data Exchange<a class="anchor" href="#p-examples-example-2-data-exchange">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># Build order XML</span>
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">startElementAttrs</span>(<span class="s">"order"</span>, [[<span class="s">"id"</span>, <span class="s">"1001"</span>]])
+oXml.<span class="f">addElement</span>(<span class="s">"customer"</span>, <span class="s">"Ring Developer"</span>)
+oXml.<span class="f">startElement</span>(<span class="s">"items"</span>)
+<span class="k">for</span> aItem <span class="k">in</span> [[<span class="s">"Keyboard"</span>, <span class="s">"49.99"</span>], [<span class="s">"Mouse"</span>, <span class="s">"29.99"</span>]]
+    oXml.<span class="f">addElementAttrs</span>(<span class="s">"item"</span>, aItem[<span class="n">1</span>], [[<span class="s">"price"</span>, aItem[<span class="n">2</span>]]])
+<span class="k">next</span>
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">save</span>(<span class="s">"order.xml"</span>)</code></pre></div>
+<h2 id="p-examples-example-3-rss-feed">Example 3: RSS Feed<a class="anchor" href="#p-examples-example-3-rss-feed">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">addDeclaration</span>()
+oXml.<span class="f">startElementAttrs</span>(<span class="s">"rss"</span>, [[<span class="s">"version"</span>, <span class="s">"2.0"</span>]])
+oXml.<span class="f">startElement</span>(<span class="s">"channel"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"title"</span>, <span class="s">"My Blog"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"link"</span>, <span class="s">"https://example.com"</span>)
+
+oXml.<span class="f">startElement</span>(<span class="s">"item"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"title"</span>, <span class="s">"First Post"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"description"</span>, <span class="s">"Hello World!"</span>)
+oXml.<span class="f">endElement</span>()
+
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">save</span>(<span class="s">"feed.xml"</span>)</code></pre></div>
+<h2 id="p-examples-example-4-soap-message">Example 4: SOAP Message<a class="anchor" href="#p-examples-example-4-soap-message">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">addDeclaration</span>()
+oXml.<span class="f">startElementNS</span>(<span class="s">"soap"</span>, <span class="s">"Envelope"</span>, 
+    <span class="s">"http://schemas.xmlsoap.org/soap/envelope/"</span>)
+oXml.<span class="f">startElement</span>(<span class="s">"soap:Body"</span>)
+oXml.<span class="f">startElement</span>(<span class="s">"GetProduct"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"ProductId"</span>, <span class="s">"12345"</span>)
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">save</span>(<span class="s">"request.xml"</span>)</code></pre></div>
+<h2 id="p-examples-example-5-parse-and-modify">Example 5: Parse and Modify<a class="anchor" href="#p-examples-example-5-parse-and-modify">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+oRoot = xmlParseFile(<span class="s">"config.xml"</span>)
+oRoot.<span class="f">child</span>(<span class="s">"debug"</span>).<span class="f">setText</span>(<span class="s">"true"</span>)
+oRoot.<span class="f">setAttr</span>(<span class="s">"modified"</span>, <span class="s">"2026-02-04"</span>)
+oRoot.<span class="f">saveToFile</span>(<span class="s">"config_updated.xml"</span>)</code></pre></div>
+<h2 id="p-examples-example-6-search-and-filter">Example 6: Search and Filter<a class="anchor" href="#p-examples-example-6-search-and-filter">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+oRoot = xmlParseFile(<span class="s">"catalog.xml"</span>)
+
+<span class="c"># Find all products over $50</span>
+aProducts = oRoot.<span class="f">findAll</span>(<span class="s">"product"</span>)
+<span class="k">for</span> oProd <span class="k">in</span> aProducts
+    nPrice = number(oProd.<span class="f">child</span>(<span class="s">"price"</span>).<span class="f">text</span>())
+    <span class="k">if</span> nPrice &gt; <span class="n">50</span>
+        ? oProd.<span class="f">child</span>(<span class="s">"name"</span>).<span class="f">text</span>() + <span class="s">": $"</span> + oProd.<span class="f">child</span>(<span class="s">"price"</span>).<span class="f">text</span>()
+    <span class="k">ok</span>
+<span class="k">next</span></code></pre></div>
+<div class="pager"><a href="#p-getting-started"><small>Previous</small>Getting started</a><a class="next" href="#p-samples"><small>Next</small>Samples</a></div>
+<footer class="site">XMLLib - XML for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-samples"><article>
+<h1>Samples</h1><p class="lead">The sample programs of the package.</p>
+<p>See the folder <code>samples/UsingXMLLib</code>. Each sample name links to its source code in this documentation (below the table) and to the file on GitHub.</p>
+<div class="tablewrap"><table><thead><tr><th>Sample</th><th>Description</th><th>Code</th></tr></thead><tbody><tr><td><a href="#p-samples-test01simplebuildingring"><code>test01_simple_building.ring</code></a></td><td>Simple element building</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test01_simple_building.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test02quickxmlring"><code>test02_quick_xml.ring</code></a></td><td>Quick XML creation</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test02_quick_xml.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test03nestedattributesring"><code>test03_nested_attributes.ring</code></a></td><td>Nested elements with attributes</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test03_nested_attributes.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test04parsestringring"><code>test04_parse_string.ring</code></a></td><td>Parse XML string</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test04_parse_string.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test05parsefilering"><code>test05_parse_file.ring</code></a></td><td>Parse and navigate XML file</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test05_parse_file.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test06deepsearchring"><code>test06_deep_search.ring</code></a></td><td>Deep search (find/findAll)</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test06_deep_search.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test07xpathqueriesring"><code>test07_xpath_queries.ring</code></a></td><td>XPath-like queries</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test07_xpath_queries.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test08commentscdatapiring"><code>test08_comments_cdata_pi.ring</code></a></td><td>Comments, CDATA, Processing Instructions</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test08_comments_cdata_pi.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test09parsecommentscdataring"><code>test09_parse_comments_cdata.ring</code></a></td><td>Parse CDATA and comments</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test09_parse_comments_cdata.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test10namespacesring"><code>test10_namespaces.ring</code></a></td><td>XML Namespaces</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test10_namespaces.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test11emptyelementsring"><code>test11_empty_elements.ring</code></a></td><td>Empty elements and self-closing tags</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test11_empty_elements.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test12buildfromlistsring"><code>test12_build_from_lists.ring</code></a></td><td>Build from Ring lists</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test12_build_from_lists.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test13xmllistconversionring"><code>test13_xml_list_conversion.ring</code></a></td><td>XML to Ring list and back</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test13_xml_list_conversion.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test14modifyparsedring"><code>test14_modify_parsed.ring</code></a></td><td>Modify parsed XML</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test14_modify_parsed.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test15prettycompactring"><code>test15_pretty_compact.ring</code></a></td><td>Pretty print and compact output</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test15_pretty_compact.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test16treevisualizationring"><code>test16_tree_visualization.ring</code></a></td><td>Print tree visualization</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test16_tree_visualization.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test17escapingring"><code>test17_escaping.ring</code></a></td><td>XML escaping</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test17_escaping.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test18quickxmlfilering"><code>test18_quick_xml_file.ring</code></a></td><td>Quick XML file creation</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test18_quick_xml_file.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test19rssfeedring"><code>test19_rss_feed.ring</code></a></td><td>RSS Feed building</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test19_rss_feed.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test20configfilering"><code>test20_config_file.ring</code></a></td><td>Configuration file (read/write)</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test20_config_file.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test21methodchainingring"><code>test21_method_chaining.ring</code></a></td><td>Fluent / method chaining</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test21_method_chaining.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test22closeallresetring"><code>test22_closeall_reset.ring</code></a></td><td>closeAll and reset</td><td><a href="https://github.com/ringpackages/xmllib/blob/main/samples/UsingXMLLib/test22_closeall_reset.ring">GitHub</a></td></tr></tbody></table></div>
+<h2 id="p-samples-source-code">Source code<a class="anchor" href="#p-samples-source-code">#</a></h2>
+<h3 id="p-samples-test01simplebuildingring">test01_simple_building.ring<a class="anchor" href="#p-samples-test01simplebuildingring">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test01_simple_building.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test01_simple_building.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 1 - Simple element building
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 1: Simple element building</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 1: Simple XML building..."</span>
+
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">addDeclaration</span>()
+oXml.<span class="f">startElement</span>(<span class="s">"greeting"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"message"</span>, <span class="s">"Hello World!"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"language"</span>, <span class="s">"Ring"</span>)
+oXml.<span class="f">endElement</span>()
+
+? oXml.<span class="f">output</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test02quickxmlring">test02_quick_xml.ring<a class="anchor" href="#p-samples-test02quickxmlring">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test02_quick_xml.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test02_quick_xml.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 2 - Quick XML creation
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 2: Quick XML creation</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 2: Quick XML..."</span>
+
+cXml = quickXML(<span class="s">"person"</span>, [
+	[<span class="s">"name"</span>, <span class="s">"Adam"</span>],
+	[<span class="s">"age"</span>, <span class="s">"30"</span>],
+	[<span class="s">"city"</span>, <span class="s">"Cairo"</span>],
+	[<span class="s">"language"</span>, <span class="s">"Ring"</span>]
+])
+? cXml
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test03nestedattributesring">test03_nested_attributes.ring<a class="anchor" href="#p-samples-test03nestedattributesring">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test03_nested_attributes.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test03_nested_attributes.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 3 - Nested elements with attributes
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 3: Nested elements with attributes</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 3: Nested elements with attributes..."</span>
+
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">addDeclaration</span>()
+oXml.<span class="f">startElement</span>(<span class="s">"library"</span>)
+
+<span class="c"># Book 1</span>
+oXml.<span class="f">startElementAttrs</span>(<span class="s">"book"</span>, [[<span class="s">"id"</span>, <span class="s">"1"</span>], [<span class="s">"lang"</span>, <span class="s">"en"</span>]])
+oXml.<span class="f">addElement</span>(<span class="s">"title"</span>, <span class="s">"Ring Programming Guide"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"author"</span>, <span class="s">"Adam"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"year"</span>, <span class="s">"2026"</span>)
+oXml.<span class="f">addElementAttrs</span>(<span class="s">"price"</span>, <span class="s">"29.99"</span>, [[<span class="s">"currency"</span>, <span class="s">"USD"</span>]])
+oXml.<span class="f">endElement</span>()
+
+<span class="c"># Book 2</span>
+oXml.<span class="f">startElementAttrs</span>(<span class="s">"book"</span>, [[<span class="s">"id"</span>, <span class="s">"2"</span>], [<span class="s">"lang"</span>, <span class="s">"ar"</span>]])
+oXml.<span class="f">addElement</span>(<span class="s">"title"</span>, <span class="s">"Learn Ring in Arabic"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"author"</span>, <span class="s">"Ring Team"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"year"</span>, <span class="s">"2026"</span>)
+oXml.<span class="f">addElementAttrs</span>(<span class="s">"price"</span>, <span class="s">"19.99"</span>, [[<span class="s">"currency"</span>, <span class="s">"EGP"</span>]])
+oXml.<span class="f">endElement</span>()
+
+oXml.<span class="f">endElement</span>()
+
+? oXml.<span class="f">output</span>()
+
+<span class="k">if</span> oXml.<span class="f">save</span>(<span class="s">"demo3_library.xml"</span>)
+	? <span class="s">"  Saved to: demo3_library.xml"</span>
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test04parsestringring">test04_parse_string.ring<a class="anchor" href="#p-samples-test04parsestringring">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test04_parse_string.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test04_parse_string.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 4 - Parse XML string
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 4: Parse XML string</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 4: Parsing XML string..."</span>
+
+cXmlData = '&lt;catalog&gt;
+  &lt;product id=<span class="s">"P001"</span> category=<span class="s">"electronics"</span>&gt;
+    &lt;name&gt;Laptop&lt;/name&gt;
+    &lt;price&gt;<span class="n">999.99</span>&lt;/price&gt;
+    &lt;inStock&gt;<span class="k">true</span>&lt;/inStock&gt;
+  &lt;/product&gt;
+  &lt;product id=<span class="s">"P002"</span> category=<span class="s">"books"</span>&gt;
+    &lt;name&gt;Ring Programming&lt;/name&gt;
+    &lt;price&gt;<span class="n">29.99</span>&lt;/price&gt;
+    &lt;inStock&gt;<span class="k">true</span>&lt;/inStock&gt;
+  &lt;/product&gt;
+  &lt;product id=<span class="s">"P003"</span> category=<span class="s">"electronics"</span>&gt;
+    &lt;name&gt;Mouse&lt;/name&gt;
+    &lt;price&gt;<span class="n">19.99</span>&lt;/price&gt;
+    &lt;inStock&gt;<span class="k">false</span>&lt;/inStock&gt;
+  &lt;/product&gt;
+&lt;/catalog&gt;'
+
+oRoot = xmlParse(cXmlData)
+<span class="k">if</span> oRoot != <span class="k">NULL</span>
+	? <span class="s">"  Root tag: "</span> + oRoot.<span class="f">tag</span>()
+	? <span class="s">"  Number of products: "</span> + oRoot.<span class="f">elementCount</span>()
+	? <span class="s">""</span>
+
+	<span class="c"># Iterate products</span>
+	aProducts = oRoot.<span class="f">children</span>(<span class="s">"product"</span>)
+	<span class="k">for</span> oProduct <span class="k">in</span> aProducts
+		? <span class="s">"  Product: "</span> + oProduct.<span class="f">child</span>(<span class="s">"name"</span>).<span class="f">text</span>()
+		? <span class="s">"    ID: "</span> + oProduct.<span class="f">attr</span>(<span class="s">"id"</span>)
+		? <span class="s">"    Category: "</span> + oProduct.<span class="f">attr</span>(<span class="s">"category"</span>)
+		? <span class="s">"    Price: $"</span> + oProduct.<span class="f">child</span>(<span class="s">"price"</span>).<span class="f">text</span>()
+		? <span class="s">"    In Stock: "</span> + oProduct.<span class="f">child</span>(<span class="s">"inStock"</span>).<span class="f">text</span>()
+	<span class="k">next</span>
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test05parsefilering">test05_parse_file.ring<a class="anchor" href="#p-samples-test05parsefilering">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test05_parse_file.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test05_parse_file.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 5 - Parse and navigate XML file
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 5: Parse and navigate XML file</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 5: Parse XML file..."</span>
+
+<span class="c"># Create the XML file to parse</span>
+cLibraryXml = '&lt;?xml version=<span class="s">"1.0"</span> encoding=<span class="s">"UTF-8"</span>?&gt;
+&lt;library&gt;
+  &lt;book id=<span class="s">"1"</span> lang=<span class="s">"en"</span>&gt;
+    &lt;title&gt;Ring Programming Guide&lt;/title&gt;
+    &lt;author&gt;Adam&lt;/author&gt;
+    &lt;year&gt;<span class="n">2026</span>&lt;/year&gt;
+    &lt;price currency=<span class="s">"USD"</span>&gt;<span class="n">29.99</span>&lt;/price&gt;
+  &lt;/book&gt;
+  &lt;book id=<span class="s">"2"</span> lang=<span class="s">"ar"</span>&gt;
+    &lt;title&gt;Learn Ring <span class="k">in</span> Arabic&lt;/title&gt;
+    &lt;author&gt;Ring Team&lt;/author&gt;
+    &lt;year&gt;<span class="n">2026</span>&lt;/year&gt;
+    &lt;price currency=<span class="s">"EGP"</span>&gt;<span class="n">19.99</span>&lt;/price&gt;
+  &lt;/book&gt;
+&lt;/library&gt;'
+write(<span class="s">"demo5_library.xml"</span>, cLibraryXml)
+
+oRoot = xmlParseFile(<span class="s">"demo5_library.xml"</span>)
+<span class="k">if</span> oRoot != <span class="k">NULL</span>
+	? <span class="s">"  Loaded library with "</span> + oRoot.<span class="f">elementCount</span>() + <span class="s">" books"</span>
+
+	aBooks = oRoot.<span class="f">children</span>(<span class="s">"book"</span>)
+	<span class="k">for</span> oBook <span class="k">in</span> aBooks
+		? <span class="s">"  Book #"</span> + oBook.<span class="f">attr</span>(<span class="s">"id"</span>) + <span class="s">": "</span> + oBook.<span class="f">child</span>(<span class="s">"title"</span>).<span class="f">text</span>()
+		? <span class="s">"    Author: "</span> + oBook.<span class="f">child</span>(<span class="s">"author"</span>).<span class="f">text</span>()
+	<span class="k">next</span>
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test06deepsearchring">test06_deep_search.ring<a class="anchor" href="#p-samples-test06deepsearchring">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test06_deep_search.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test06_deep_search.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 6 - Deep search (find/findAll)
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 6: Deep search (find/findAll)</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 6: Deep search..."</span>
+
+cDeepXml = '&lt;company&gt;
+  &lt;departments&gt;
+    &lt;department name=<span class="s">"Engineering"</span>&gt;
+      &lt;team name=<span class="s">"Backend"</span>&gt;
+        &lt;member&gt;Alice&lt;/member&gt;
+        &lt;member&gt;Bob&lt;/member&gt;
+      &lt;/team&gt;
+      &lt;team name=<span class="s">"Frontend"</span>&gt;
+        &lt;member&gt;Charlie&lt;/member&gt;
+      &lt;/team&gt;
+    &lt;/department&gt;
+    &lt;department name=<span class="s">"Marketing"</span>&gt;
+      &lt;team name=<span class="s">"Digital"</span>&gt;
+        &lt;member&gt;Diana&lt;/member&gt;
+        &lt;member&gt;Eve&lt;/member&gt;
+      &lt;/team&gt;
+    &lt;/department&gt;
+  &lt;/departments&gt;
+&lt;/company&gt;'
+
+oRoot = xmlParse(cDeepXml)
+<span class="k">if</span> oRoot != <span class="k">NULL</span>
+	<span class="c"># Find all members regardless of nesting depth</span>
+	aMembers = oRoot.<span class="f">findAll</span>(<span class="s">"member"</span>)
+	? <span class="s">"  All members found: "</span> + len(aMembers)
+	<span class="k">for</span> oMember <span class="k">in</span> aMembers
+		? <span class="s">"    - "</span> + oMember.<span class="f">text</span>()
+	<span class="k">next</span>
+
+	? <span class="s">""</span>
+
+	<span class="c"># Find all teams</span>
+	aTeams = oRoot.<span class="f">findAll</span>(<span class="s">"team"</span>)
+	? <span class="s">"  All teams:"</span>
+	<span class="k">for</span> oTeam <span class="k">in</span> aTeams
+		? <span class="s">"    Team: "</span> + oTeam.<span class="f">attr</span>(<span class="s">"name"</span>) + 
+			<span class="s">" ("</span> + oTeam.<span class="f">elementCount</span>() + <span class="s">" members)"</span>
+	<span class="k">next</span>
+
+	? <span class="s">""</span>
+
+	<span class="c"># Find by attribute</span>
+	oEng = oRoot.<span class="f">findByAttr</span>(<span class="s">"name"</span>, <span class="s">"Engineering"</span>)
+	<span class="k">if</span> oEng != <span class="k">NULL</span>
+		? <span class="s">"  Found Engineering department!"</span>
+	<span class="k">ok</span>
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test07xpathqueriesring">test07_xpath_queries.ring<a class="anchor" href="#p-samples-test07xpathqueriesring">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test07_xpath_queries.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test07_xpath_queries.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 7 - XPath-like queries
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 7: XPath-like queries</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 7: XPath-like queries..."</span>
+
+cXmlData = '&lt;catalog&gt;
+  &lt;product id=<span class="s">"P001"</span> category=<span class="s">"electronics"</span>&gt;
+    &lt;name&gt;Laptop&lt;/name&gt;
+    &lt;price&gt;<span class="n">999.99</span>&lt;/price&gt;
+    &lt;inStock&gt;<span class="k">true</span>&lt;/inStock&gt;
+  &lt;/product&gt;
+  &lt;product id=<span class="s">"P002"</span> category=<span class="s">"books"</span>&gt;
+    &lt;name&gt;Ring Programming&lt;/name&gt;
+    &lt;price&gt;<span class="n">29.99</span>&lt;/price&gt;
+    &lt;inStock&gt;<span class="k">true</span>&lt;/inStock&gt;
+  &lt;/product&gt;
+  &lt;product id=<span class="s">"P003"</span> category=<span class="s">"electronics"</span>&gt;
+    &lt;name&gt;Mouse&lt;/name&gt;
+    &lt;price&gt;<span class="n">19.99</span>&lt;/price&gt;
+    &lt;inStock&gt;<span class="k">false</span>&lt;/inStock&gt;
+  &lt;/product&gt;
+&lt;/catalog&gt;'
+
+oRoot = xmlParse(cXmlData)
+<span class="k">if</span> oRoot != <span class="k">NULL</span>
+	<span class="c"># Path query</span>
+	aBooks = oRoot.<span class="f">xpath</span>(<span class="s">"product"</span>)
+	<span class="k">if</span> isList(aBooks)
+		? <span class="s">"  product: found "</span> + len(aBooks) + <span class="s">" items"</span>
+	<span class="k">ok</span>
+
+	<span class="c"># Attribute filter</span>
+	aElectronics = oRoot.<span class="f">xpath</span>(<span class="s">"product[@category='electronics']"</span>)
+	<span class="k">if</span> isList(aElectronics)
+		? <span class="s">"  Electronics products: "</span> + len(aElectronics)
+		<span class="k">for</span> oProd <span class="k">in</span> aElectronics
+			? <span class="s">"    - "</span> + oProd.<span class="f">child</span>(<span class="s">"name"</span>).<span class="f">text</span>()
+		<span class="k">next</span>
+	<span class="k">ok</span>
+
+	<span class="c"># Deep search with //</span>
+	aNames = oRoot.<span class="f">xpath</span>(<span class="s">"//name"</span>)
+	<span class="k">if</span> isList(aNames)
+		? <span class="s">"  All names (deep): "</span> + len(aNames)
+		<span class="k">for</span> oName <span class="k">in</span> aNames
+			? <span class="s">"    - "</span> + oName.<span class="f">text</span>()
+		<span class="k">next</span>
+	<span class="k">ok</span>
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test08commentscdatapiring">test08_comments_cdata_pi.ring<a class="anchor" href="#p-samples-test08commentscdatapiring">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test08_comments_cdata_pi.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test08_comments_cdata_pi.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 8 - Comments, CDATA, Processing Instructions
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 8: Comments, CDATA, Processing Instructions</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 8: Comments, CDATA, PI..."</span>
+
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">addDeclaration</span>()
+oXml.<span class="f">addPI</span>(<span class="s">"xml-stylesheet"</span>, <span class="s">'type="text/xsl" data-nolink="1"'</span>)
+oXml.<span class="f">addComment</span>(<span class="s">"This is a configuration file"</span>)
+oXml.<span class="f">startElement</span>(<span class="s">"config"</span>)
+oXml.<span class="f">addComment</span>(<span class="s">"Database settings"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"host"</span>, <span class="s">"localhost"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"port"</span>, <span class="s">"3306"</span>)
+oXml.<span class="f">addComment</span>(<span class="s">"Script content uses CDATA"</span>)
+oXml.<span class="f">startElement</span>(<span class="s">"script"</span>)
+oXml.<span class="f">addCDATA</span>(<span class="s">'if (x &lt; 5 &amp;&amp; y &gt; 10) { alert("OK"); }'</span>)
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">endElement</span>()
+
+? oXml.<span class="f">output</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test09parsecommentscdataring">test09_parse_comments_cdata.ring<a class="anchor" href="#p-samples-test09parsecommentscdataring">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test09_parse_comments_cdata.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test09_parse_comments_cdata.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 9 - Parse CDATA and comments
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 9: Parse CDATA and comments</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 9: Parse comments and CDATA..."</span>
+
+cMixed = '&lt;root&gt;
+  &lt;!-- <span class="k">This</span> is a comment --&gt;
+  &lt;data&gt;Hello&lt;/data&gt;
+  &lt;script&gt;&lt;![CDATA[x &lt; <span class="n">5</span> &amp;&amp; y &gt; <span class="n">10</span>]]&gt;&lt;/script&gt;
+&lt;/root&gt;'
+
+oRoot = xmlParse(cMixed)
+<span class="k">if</span> oRoot != <span class="k">NULL</span>
+	? <span class="s">"  Root children count: "</span> + oRoot.<span class="f">childCount</span>()
+
+	oData = oRoot.<span class="f">child</span>(<span class="s">"data"</span>)
+	<span class="k">if</span> oData != <span class="k">NULL</span>
+		? <span class="s">"  Data text: "</span> + oData.<span class="f">text</span>()
+	<span class="k">ok</span>
+
+	oScript = oRoot.<span class="f">child</span>(<span class="s">"script"</span>)
+	<span class="k">if</span> oScript != <span class="k">NULL</span>
+		? <span class="s">"  Script content: "</span> + oScript.<span class="f">text</span>()
+	<span class="k">ok</span>
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test10namespacesring">test10_namespaces.ring<a class="anchor" href="#p-samples-test10namespacesring">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test10_namespaces.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test10_namespaces.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 10 - XML Namespaces
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 10: XML Namespaces</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 10: Namespaces..."</span>
+
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">addDeclaration</span>()
+oXml.<span class="f">startElementNS</span>(<span class="s">"soap"</span>, <span class="s">"Envelope"</span>, <span class="s">"http://schemas.xmlsoap.org/soap/envelope/"</span>)
+oXml.<span class="f">startElement</span>(<span class="s">"soap:Header"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"auth:Token"</span>, <span class="s">"ABC123"</span>)
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">startElement</span>(<span class="s">"soap:Body"</span>)
+oXml.<span class="f">startElement</span>(<span class="s">"m:GetPrice"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"m:Item"</span>, <span class="s">"Ring Programming Book"</span>)
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">endElement</span>()
+
+? oXml.<span class="f">output</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test11emptyelementsring">test11_empty_elements.ring<a class="anchor" href="#p-samples-test11emptyelementsring">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test11_empty_elements.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test11_empty_elements.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 11 - Empty elements and self-closing tags
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 11: Empty elements and self-closing tags</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 11: Empty and self-closing elements..."</span>
+
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">startElement</span>(<span class="s">"form"</span>)
+oXml.<span class="f">addEmptyElementAttrs</span>(<span class="s">"input"</span>, [[<span class="s">"type"</span>, <span class="s">"text"</span>], [<span class="s">"name"</span>, <span class="s">"email"</span>], [<span class="s">"required"</span>, <span class="s">"true"</span>]])
+oXml.<span class="f">addEmptyElement</span>(<span class="s">"br"</span>)
+oXml.<span class="f">addEmptyElementAttrs</span>(<span class="s">"input"</span>, [[<span class="s">"type"</span>, <span class="s">"submit"</span>], [<span class="s">"value"</span>, <span class="s">"Send"</span>]])
+oXml.<span class="f">endElement</span>()
+
+? oXml.<span class="f">output</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test12buildfromlistsring">test12_build_from_lists.ring<a class="anchor" href="#p-samples-test12buildfromlistsring">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test12_build_from_lists.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test12_build_from_lists.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 12 - Build from Ring lists
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 12: Build from Ring lists</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 12: Build from Ring lists..."</span>
+
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">addDeclaration</span>()
+
+<span class="c"># Build person from list</span>
+oXml.<span class="f">addFromList</span>(<span class="s">"person"</span>, [
+	[<span class="s">"name"</span>, <span class="s">"Adam"</span>],
+	[<span class="s">"email"</span>, <span class="s">"adam@example.com"</span>],
+	[<span class="s">"phone"</span>, <span class="s">"+20-123-456-7890"</span>]
+])
+
+? oXml.<span class="f">output</span>()
+? <span class="s">""</span>
+
+<span class="c"># Multiple items with same tag</span>
+oXml2 = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml2.<span class="f">startElement</span>(<span class="s">"fruits"</span>)
+oXml2.<span class="f">addListAsElements</span>(<span class="s">"fruit"</span>, [<span class="s">"Apple"</span>, <span class="s">"Banana"</span>, <span class="s">"Cherry"</span>, <span class="s">"Date"</span>])
+oXml2.<span class="f">endElement</span>()
+
+? oXml2.<span class="f">output</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test13xmllistconversionring">test13_xml_list_conversion.ring<a class="anchor" href="#p-samples-test13xmllistconversionring">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test13_xml_list_conversion.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test13_xml_list_conversion.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 13 - XML to Ring list and back
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 13: XML to Ring list and back</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 13: XML &lt;-&gt; Ring list conversion..."</span>
+
+cOriginal = '&lt;order id=<span class="s">"1001"</span>&gt;
+  &lt;customer&gt;Ring Developer&lt;/customer&gt;
+  &lt;items&gt;
+    &lt;item&gt;Keyboard&lt;/item&gt;
+    &lt;item&gt;Mouse&lt;/item&gt;
+  &lt;/items&gt;
+  &lt;total&gt;<span class="n">149.99</span>&lt;/total&gt;
+&lt;/order&gt;'
+
+<span class="c"># Convert to Ring list</span>
+aData = xmlToList(cOriginal)
+? <span class="s">"  Tag: "</span> + aData[:tag]
+? <span class="s">"  Attributes: "</span> + aData[:attrs][<span class="n">1</span>][<span class="n">1</span>] + <span class="s">" = "</span> + aData[:attrs][<span class="n">1</span>][<span class="n">2</span>]
+? <span class="s">"  Children count: "</span> + len(aData[:children])
+
+<span class="c"># Convert back to XML</span>
+cRebuilt = listToXML(aData)
+? <span class="s">"  Rebuilt XML: "</span> + cRebuilt
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test14modifyparsedring">test14_modify_parsed.ring<a class="anchor" href="#p-samples-test14modifyparsedring">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test14_modify_parsed.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test14_modify_parsed.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 14 - Modify parsed XML
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 14: Modify parsed XML</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 14: Modify parsed XML..."</span>
+
+cXml2 = '&lt;settings&gt;
+  &lt;theme&gt;light&lt;/theme&gt;
+  &lt;language&gt;en&lt;/language&gt;
+  &lt;fontSize&gt;<span class="n">14</span>&lt;/fontSize&gt;
+&lt;/settings&gt;'
+
+oRoot = xmlParse(cXml2)
+<span class="k">if</span> oRoot != <span class="k">NULL</span>
+	? <span class="s">"  Before modification:"</span>
+	? <span class="s">"    Theme: "</span> + oRoot.<span class="f">child</span>(<span class="s">"theme"</span>).<span class="f">text</span>()
+	? <span class="s">"    Language: "</span> + oRoot.<span class="f">child</span>(<span class="s">"language"</span>).<span class="f">text</span>()
+
+	<span class="c"># Modify values</span>
+	oRoot.<span class="f">child</span>(<span class="s">"theme"</span>).<span class="f">setText</span>(<span class="s">"dark"</span>)
+	oRoot.<span class="f">child</span>(<span class="s">"language"</span>).<span class="f">setText</span>(<span class="s">"ar"</span>)
+
+	<span class="c"># Add new element</span>
+	oNew = <span class="k">new</span> <span class="t">XMLNode</span>
+	oNew.nType = XML_ELEMENT
+	oNew.cTag = <span class="s">"showLineNumbers"</span>
+	oNew.<span class="f">setText</span>(<span class="s">"true"</span>)
+	oRoot.<span class="f">addChild</span>(oNew)
+
+	<span class="c"># Add attribute to root</span>
+	oRoot.<span class="f">setAttr</span>(<span class="s">"version"</span>, <span class="s">"2.0"</span>)
+
+	? <span class="s">""</span>
+	? <span class="s">"  After modification:"</span>
+	? <span class="s">"    Theme: "</span> + oRoot.<span class="f">child</span>(<span class="s">"theme"</span>).<span class="f">text</span>()
+	? <span class="s">"    Language: "</span> + oRoot.<span class="f">child</span>(<span class="s">"language"</span>).<span class="f">text</span>()
+	? <span class="s">"    New setting: "</span> + oRoot.<span class="f">child</span>(<span class="s">"showLineNumbers"</span>).<span class="f">text</span>()
+	? <span class="s">"    Version attr: "</span> + oRoot.<span class="f">attr</span>(<span class="s">"version"</span>)
+
+	? <span class="s">""</span>
+	? <span class="s">"  Modified XML:"</span>
+	? oRoot.<span class="f">toXml</span>()
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test15prettycompactring">test15_pretty_compact.ring<a class="anchor" href="#p-samples-test15prettycompactring">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test15_pretty_compact.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test15_pretty_compact.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 15 - Pretty print and compact output
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 15: Pretty print and compact output</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 15: Pretty vs. compact output..."</span>
+
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">startElement</span>(<span class="s">"root"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"a"</span>, <span class="s">"1"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"b"</span>, <span class="s">"2"</span>)
+oXml.<span class="f">startElement</span>(<span class="s">"c"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"d"</span>, <span class="s">"3"</span>)
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">endElement</span>()
+
+? <span class="s">"  Pretty printed:"</span>
+? oXml.<span class="f">output</span>()
+
+<span class="c"># Compact output</span>
+oXml2 = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml2.<span class="f">setPrettyPrint</span>(<span class="k">false</span>)
+oXml2.<span class="f">startElement</span>(<span class="s">"root"</span>)
+oXml2.<span class="f">addElement</span>(<span class="s">"a"</span>, <span class="s">"1"</span>)
+oXml2.<span class="f">addElement</span>(<span class="s">"b"</span>, <span class="s">"2"</span>)
+oXml2.<span class="f">startElement</span>(<span class="s">"c"</span>)
+oXml2.<span class="f">addElement</span>(<span class="s">"d"</span>, <span class="s">"3"</span>)
+oXml2.<span class="f">endElement</span>()
+oXml2.<span class="f">endElement</span>()
+
+? <span class="s">"  Compact:"</span>
+? oXml2.<span class="f">output</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test16treevisualizationring">test16_tree_visualization.ring<a class="anchor" href="#p-samples-test16treevisualizationring">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test16_tree_visualization.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test16_tree_visualization.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 16 - Print tree visualization
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 16: Print tree visualization</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 16: Tree visualization..."</span>
+
+cDeepXml = '&lt;company&gt;
+  &lt;departments&gt;
+    &lt;department name=<span class="s">"Engineering"</span>&gt;
+      &lt;team name=<span class="s">"Backend"</span>&gt;
+        &lt;member&gt;Alice&lt;/member&gt;
+        &lt;member&gt;Bob&lt;/member&gt;
+      &lt;/team&gt;
+      &lt;team name=<span class="s">"Frontend"</span>&gt;
+        &lt;member&gt;Charlie&lt;/member&gt;
+      &lt;/team&gt;
+    &lt;/department&gt;
+    &lt;department name=<span class="s">"Marketing"</span>&gt;
+      &lt;team name=<span class="s">"Digital"</span>&gt;
+        &lt;member&gt;Diana&lt;/member&gt;
+        &lt;member&gt;Eve&lt;/member&gt;
+      &lt;/team&gt;
+    &lt;/department&gt;
+  &lt;/departments&gt;
+&lt;/company&gt;'
+
+oRoot = xmlParse(cDeepXml)
+<span class="k">if</span> oRoot != <span class="k">NULL</span>
+	oRoot.<span class="f">printTree</span>()
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test17escapingring">test17_escaping.ring<a class="anchor" href="#p-samples-test17escapingring">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test17_escaping.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test17_escaping.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 17 - XML escaping
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 17: XML escaping</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 17: XML escaping..."</span>
+
+cDangerous = <span class="s">'Tom &amp; Jerry &lt;friends&gt; said "hello" to O'</span> + <span class="s">"'"</span> + <span class="s">'Brien'</span>
+? <span class="s">"  Original: "</span> + cDangerous
+? <span class="s">"  Escaped:  "</span> + xmlEscape(cDangerous)
+? <span class="s">"  Roundtrip: "</span> + xmlUnescape(xmlEscape(cDangerous))
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test18quickxmlfilering">test18_quick_xml_file.ring<a class="anchor" href="#p-samples-test18quickxmlfilering">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test18_quick_xml_file.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test18_quick_xml_file.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 18 - Quick XML file creation
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 18: Quick XML file creation</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 18: Quick XML file..."</span>
+
+quickXMLFile(<span class="s">"demo18_person.xml"</span>, <span class="s">"employee"</span>, [
+	[<span class="s">"name"</span>, <span class="s">"Ahmed"</span>],
+	[<span class="s">"title"</span>, <span class="s">"Software Engineer"</span>],
+	[<span class="s">"department"</span>, <span class="s">"R&amp;D"</span>],
+	[<span class="s">"email"</span>, <span class="s">"ahmed@example.com"</span>]
+])
+? <span class="s">"  Created: demo18_person.xml"</span>
+? <span class="s">"  Content:"</span>
+? read(<span class="s">"demo18_person.xml"</span>)
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test19rssfeedring">test19_rss_feed.ring<a class="anchor" href="#p-samples-test19rssfeedring">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test19_rss_feed.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test19_rss_feed.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 19 - RSS Feed building
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 19: RSS Feed building</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 19: Building RSS Feed..."</span>
+
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">addDeclaration</span>()
+oXml.<span class="f">startElementAttrs</span>(<span class="s">"rss"</span>, [[<span class="s">"version"</span>, <span class="s">"2.0"</span>]])
+oXml.<span class="f">startElement</span>(<span class="s">"channel"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"title"</span>, <span class="s">"Ring Language News"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"link"</span>, <span class="s">"https://ring-lang.net"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"description"</span>, <span class="s">"Latest updates from the Ring programming language"</span>)
+
+<span class="c"># Add items</span>
+aNews = [
+	[<span class="s">"RingZipLib Released"</span>, <span class="s">"A new pure Ring library for ZIP archives"</span>, <span class="s">"2026-02-04"</span>],
+	[<span class="s">"RingXMLLib Released"</span>, <span class="s">"XML builder and parser for Ring"</span>, <span class="s">"2026-02-04"</span>],
+	[<span class="s">"Ring 1.28 Update"</span>, <span class="s">"New features and improvements"</span>, <span class="s">"2026-01-15"</span>]
+]
+
+<span class="k">for</span> aItem <span class="k">in</span> aNews
+	oXml.<span class="f">startElement</span>(<span class="s">"item"</span>)
+	oXml.<span class="f">addElement</span>(<span class="s">"title"</span>, aItem[<span class="n">1</span>])
+	oXml.<span class="f">addElement</span>(<span class="s">"description"</span>, aItem[<span class="n">2</span>])
+	oXml.<span class="f">addElement</span>(<span class="s">"pubDate"</span>, aItem[<span class="n">3</span>])
+	oXml.<span class="f">endElement</span>()
+<span class="k">next</span>
+
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">endElement</span>()
+
+<span class="k">if</span> oXml.<span class="f">save</span>(<span class="s">"demo19_rss.xml"</span>)
+	? <span class="s">"  Created: demo19_rss.xml"</span>
+<span class="k">ok</span>
+? oXml.<span class="f">output</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test20configfilering">test20_config_file.ring<a class="anchor" href="#p-samples-test20configfilering">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test20_config_file.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test20_config_file.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 20 - Configuration file (read/write)
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 20: Configuration file (read/write)</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 20: Config file roundtrip..."</span>
+
+<span class="c"># Write config</span>
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">addDeclaration</span>()
+oXml.<span class="f">startElement</span>(<span class="s">"appConfig"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"appName"</span>, <span class="s">"MyRingApp"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"version"</span>, <span class="s">"1.0.0"</span>)
+oXml.<span class="f">startElement</span>(<span class="s">"database"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"host"</span>, <span class="s">"localhost"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"port"</span>, <span class="s">"5432"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"name"</span>, <span class="s">"mydb"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"user"</span>, <span class="s">"admin"</span>)
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">startElement</span>(<span class="s">"features"</span>)
+oXml.<span class="f">addElementAttrs</span>(<span class="s">"feature"</span>, <span class="s">"true"</span>, [[<span class="s">"name"</span>, <span class="s">"caching"</span>]])
+oXml.<span class="f">addElementAttrs</span>(<span class="s">"feature"</span>, <span class="s">"false"</span>, [[<span class="s">"name"</span>, <span class="s">"debug"</span>]])
+oXml.<span class="f">addElementAttrs</span>(<span class="s">"feature"</span>, <span class="s">"true"</span>, [[<span class="s">"name"</span>, <span class="s">"logging"</span>]])
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">endElement</span>()
+
+oXml.<span class="f">save</span>(<span class="s">"demo20_config.xml"</span>)
+? <span class="s">"  Saved config"</span>
+
+<span class="c"># Read config back</span>
+oConf = xmlParseFile(<span class="s">"demo20_config.xml"</span>)
+<span class="k">if</span> oConf != <span class="k">NULL</span>
+	? <span class="s">"  App: "</span> + oConf.<span class="f">child</span>(<span class="s">"appName"</span>).<span class="f">text</span>()
+	? <span class="s">"  Version: "</span> + oConf.<span class="f">child</span>(<span class="s">"version"</span>).<span class="f">text</span>()
+
+	oDB = oConf.<span class="f">child</span>(<span class="s">"database"</span>)
+	? <span class="s">"  DB Host: "</span> + oDB.<span class="f">child</span>(<span class="s">"host"</span>).<span class="f">text</span>()
+	? <span class="s">"  DB Port: "</span> + oDB.<span class="f">child</span>(<span class="s">"port"</span>).<span class="f">text</span>()
+
+	aFeatures = oConf.<span class="f">child</span>(<span class="s">"features"</span>).<span class="f">children</span>(<span class="s">"feature"</span>)
+	? <span class="s">"  Features:"</span>
+	<span class="k">for</span> oFeat <span class="k">in</span> aFeatures
+		? <span class="s">"    "</span> + oFeat.<span class="f">attr</span>(<span class="s">"name"</span>) + <span class="s">" = "</span> + oFeat.<span class="f">text</span>()
+	<span class="k">next</span>
+<span class="k">ok</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test21methodchainingring">test21_method_chaining.ring<a class="anchor" href="#p-samples-test21methodchainingring">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test21_method_chaining.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test21_method_chaining.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 21 - Fluent / method chaining
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 21: Fluent / method chaining</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 21: Method chaining..."</span>
+
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">setPrettyPrint</span>(<span class="k">true</span>) {
+	addDeclaration()
+	startElement(<span class="s">"note"</span>)
+	addElement(<span class="s">"to"</span>, <span class="s">"Ring Community"</span>)
+	addElement(<span class="s">"from"</span>, <span class="s">"RingXMLLib"</span>)
+	addElement(<span class="s">"subject"</span>, <span class="s">"Method Chaining Works!"</span>)
+	addElement(<span class="s">"body"</span>, <span class="s">"This XML was built using fluent method chaining."</span>)
+	endElement()
+}
+
+? oXml.<span class="f">output</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test22closeallresetring">test22_closeall_reset.ring<a class="anchor" href="#p-samples-test22closeallresetring">#</a></h3>
+<details open class="src"><summary>samples/UsingXMLLib/test22_closeall_reset.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingXMLLib/test22_closeall_reset.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	XMLLib Demo 22 - closeAll and reset
+*/</span>
+
+<span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 22: closeAll and reset</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 22: closeAll and reset..."</span>
+
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">startElement</span>(<span class="s">"a"</span>)
+oXml.<span class="f">startElement</span>(<span class="s">"b"</span>)
+oXml.<span class="f">startElement</span>(<span class="s">"c"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"d"</span>, <span class="s">"deep"</span>)
+? <span class="s">"  Open elements: "</span> + oXml.<span class="f">count</span>()
+oXml.<span class="f">closeAll</span>()
+? <span class="s">"  After closeAll: "</span> + oXml.<span class="f">count</span>()
+? oXml.<span class="f">output</span>()
+? <span class="s">""</span></code></pre></div></details>
+<div class="pager"><a href="#p-examples"><small>Previous</small>Usage examples</a><a class="next" href="#p-api-functions"><small>Next</small>Functions and XMLParser</a></div>
+<footer class="site">XMLLib - XML for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-api-functions"><article>
+<h1>Functions and XMLParser</h1><p class="lead">The quick functions, the list format and the parser class.</p>
+<h2 id="p-api-functions-quick-functions">Quick Functions<a class="anchor" href="#p-api-functions-quick-functions">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>quickXML(cRootTag, aChildrenList)</code></td><td>Return a pretty-printed XML string: a root element containing one element per <code>[tag, text]</code> pair (no declaration)</td></tr><tr><td><code>quickXMLFile(cFileName, cRootTag, aChildrenList)</code></td><td>Same as <code>quickXML()</code> with an XML declaration, saved to a file; returns true if the file exists</td></tr><tr><td><code>xmlParse(cXml)</code></td><td>Parse an XML string; returns the root <code>XMLNode</code>, or <code>NULL</code> if there is no root element</td></tr><tr><td><code>xmlParseFile(cFileName)</code></td><td>Parse an XML file; prints an error and returns <code>NULL</code> if the file is not found</td></tr><tr><td><code>xmlEscape(cStr)</code></td><td>Escape <code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>"</code> and <code>'</code> (non-string values are converted to strings first)</td></tr><tr><td><code>xmlUnescape(cStr)</code></td><td>Convert <code>&amp;lt;</code>, <code>&amp;gt;</code>, <code>&amp;quot;</code>, <code>&amp;apos;</code> and <code>&amp;amp;</code> back to characters (numeric references such as <code>&amp;#65;</code> are left as is)</td></tr><tr><td><code>xmlTrim(cStr)</code></td><td>Remove leading and trailing spaces, tabs and line breaks</td></tr><tr><td><code>xmlToList(cXml)</code></td><td>Convert XML to a Ring list (see below); returns <code>[]</code> if parsing fails</td></tr><tr><td><code>listToXML(aList)</code></td><td>Convert a list produced by <code>xmlToList()</code> back to a compact XML string</td></tr></tbody></table></div>
+<h3 id="p-api-functions-list-format">List Format<a class="anchor" href="#p-api-functions-list-format">#</a></h3>
+<p><code>xmlToList()</code> converts each element to a list with three keys, and each text node to a plain string:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>[ :tag = <span class="s">"order"</span>, :attrs = [[<span class="s">"id"</span>, <span class="s">"1001"</span>]], :children = [ <span class="s">"text"</span>, [ :tag = ... ], ... ] ]</code></pre></div>
+<p>Whitespace text between elements is kept as string children. Comments, CDATA sections and processing instruction data are not preserved by the conversion.</p>
+<h2 id="p-api-functions-xmlparser-class">XMLParser Class<a class="anchor" href="#p-api-functions-xmlparser-class">#</a></h2>
+<p>Thin wrapper over the parse functions.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>parseString(cXml)</code></td><td>Same as <code>xmlParse(cXml)</code></td></tr><tr><td><code>parseFile(cFileName)</code></td><td>Same as <code>xmlParseFile(cFileName)</code></td></tr></tbody></table></div>
+<p><strong>Supports:</strong> Elements, attributes (double or single quotes, or no value), text, comments, CDATA, processing instructions, nested structures, and entity unescaping in text and attribute values. A UTF-8 BOM, the XML declaration, and comments, processing instructions and DOCTYPE before the root element are skipped.</p>
+<div class="pager"><a href="#p-samples"><small>Previous</small>Samples</a><a class="next" href="#p-api-xmlwriter"><small>Next</small>XMLWriter</a></div>
+<footer class="site">XMLLib - XML for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-api-xmlwriter"><article>
+<h1>XMLWriter</h1><p class="lead">Build XML documents: elements, attributes, text, comments, CDATA, namespaces and output.</p>
+<h2 id="p-api-xmlwriter-xmlwriter-class">XMLWriter Class<a class="anchor" href="#p-api-xmlwriter-xmlwriter-class">#</a></h2>
+<p>Build XML documents with optional pretty-printing. Output is collected in memory until you call <code>output()</code> or <code>save()</code>.</p>
+<h3 id="p-api-xmlwriter-configuration">Configuration<a class="anchor" href="#p-api-xmlwriter-configuration">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setIndent(cNewIndent)</code></td><td>Set indentation string (default: two spaces)</td></tr><tr><td><code>setPrettyPrint(lFlag)</code></td><td>Enable/disable indentation and line breaks (default: true); affects content added after the call</td></tr><tr><td><code>setVersion(cVer)</code></td><td>Set XML version used by the declaration (default: "1.0")</td></tr><tr><td><code>setEncoding(cEnc)</code></td><td>Set encoding used by the declaration (default: "UTF-8")</td></tr><tr><td><code>setStandalone(lFlag)</code></td><td>Add <code>standalone="yes"</code> to the declaration created by <code>addDeclaration()</code></td></tr></tbody></table></div>
+<h3 id="p-api-xmlwriter-declaration-and-processing-instructions">Declaration and Processing Instructions<a class="anchor" href="#p-api-xmlwriter-declaration-and-processing-instructions">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addDeclaration()</code></td><td>Add <code>&lt;?xml version="..." encoding="..."?&gt;</code> declaration</td></tr><tr><td><code>addPI(cTarget, cPIData)</code></td><td>Add processing instruction <code>&lt;?target data?&gt;</code></td></tr></tbody></table></div>
+<h3 id="p-api-xmlwriter-elements">Elements<a class="anchor" href="#p-api-xmlwriter-elements">#</a></h3>
+<p>Attribute lists are lists of <code>[name, value]</code> pairs. Text and attribute values are escaped.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>startElement(cTag)</code></td><td>Open element (must close with <code>endElement()</code>)</td></tr><tr><td><code>startElementAttrs(cTag, aAttrs)</code></td><td>Open element with attributes</td></tr><tr><td><code>endElement()</code></td><td>Close most recent open element (prints a warning if none is open)</td></tr><tr><td><code>addElement(cTag, cText)</code></td><td>Add complete element with text</td></tr><tr><td><code>addElementAttrs(cTag, cText, aAttrs)</code></td><td>Add element with attributes and text</td></tr><tr><td><code>addEmptyElement(cTag)</code></td><td>Add self-closing element <code>&lt;tag/&gt;</code></td></tr><tr><td><code>addEmptyElementAttrs(cTag, aAttrs)</code></td><td>Add self-closing element with attributes</td></tr><tr><td><code>addRawElement(cTag, cRawContent)</code></td><td>Add element with unescaped content</td></tr></tbody></table></div>
+<h3 id="p-api-xmlwriter-text-comments-cdata">Text, Comments, CDATA<a class="anchor" href="#p-api-xmlwriter-text-comments-cdata">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addText(cText)</code></td><td>Add escaped text content on its own line</td></tr><tr><td><code>addRawText(cText)</code></td><td>Add unescaped text as is (no indentation or line break)</td></tr><tr><td><code>addComment(cText)</code></td><td>Add <code>&lt;!-- comment --&gt;</code></td></tr><tr><td><code>addCDATA(cText)</code></td><td>Add <code>&lt;![CDATA[...]]&gt;</code></td></tr></tbody></table></div>
+<h3 id="p-api-xmlwriter-namespaces">Namespaces<a class="anchor" href="#p-api-xmlwriter-namespaces">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>startElementNS(cPrefix, cLocalName, cNSURI)</code></td><td>Open <code>&lt;prefix:localName xmlns:prefix="uri"&gt;</code> (close with <code>endElement()</code>)</td></tr><tr><td><code>addElementNS(cPrefix, cLocalName, cText)</code></td><td>Add <code>&lt;prefix:localName&gt;text&lt;/prefix:localName&gt;</code> (no <code>xmlns</code> declaration)</td></tr></tbody></table></div>
+<h3 id="p-api-xmlwriter-convenience">Convenience<a class="anchor" href="#p-api-xmlwriter-convenience">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addElements(aList)</code></td><td>Add one element per <code>[tag, text]</code> pair</td></tr><tr><td><code>addFromList(cTag, aList)</code></td><td>Add element <code>cTag</code> with children from <code>[tag, value]</code> pairs: a string value adds an element, a list value adds a nested structure (other values are skipped)</td></tr><tr><td><code>addListAsElements(cTag, aItems)</code></td><td>Add one <code>cTag</code> element for each item (items are converted to strings)</td></tr></tbody></table></div>
+<h3 id="p-api-xmlwriter-output-and-state">Output and State<a class="anchor" href="#p-api-xmlwriter-output-and-state">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>output()</code></td><td>Return the XML as a string</td></tr><tr><td><code>toString()</code></td><td>Alias for <code>output()</code></td></tr><tr><td><code>save(cFileName)</code></td><td>Save to file, adding a declaration if <code>addDeclaration()</code> was not called; returns true if the file exists</td></tr><tr><td><code>count()</code></td><td>Return the number of open elements</td></tr><tr><td><code>closeAll()</code></td><td>Close all open elements</td></tr><tr><td><code>reset()</code></td><td>Clear the content and open elements (settings are kept)</td></tr></tbody></table></div>
+<p>The configuration and building methods (including <code>closeAll()</code> and <code>reset()</code>) return <code>self</code>, so they can be chained. <code>output()</code>, <code>toString()</code>, <code>save()</code> and <code>count()</code> return values.</p>
+<div class="pager"><a href="#p-api-functions"><small>Previous</small>Functions and XMLParser</a><a class="next" href="#p-api-xmlnode"><small>Next</small>XMLNode</a></div>
+<footer class="site">XMLLib - XML for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-api-xmlnode"><article>
+<h1>XMLNode</h1><p class="lead">The nodes of a parsed document: properties, navigation, searching, queries and modification.</p>
+<h2 id="p-api-xmlnode-xmlnode-class">XMLNode Class<a class="anchor" href="#p-api-xmlnode-xmlnode-class">#</a></h2>
+<p>Represents a node in the parsed XML tree. <code>xmlParse()</code> returns the root element as an <code>XMLNode</code>.</p>
+<h3 id="p-api-xmlnode-node-types">Node Types<a class="anchor" href="#p-api-xmlnode-node-types">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Constant</th><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>XML_ELEMENT</code></td><td>1</td><td>Element node</td></tr><tr><td><code>XML_TEXT</code></td><td>2</td><td>Text node</td></tr><tr><td><code>XML_COMMENT</code></td><td>3</td><td>Comment node</td></tr><tr><td><code>XML_CDATA</code></td><td>4</td><td>CDATA section</td></tr><tr><td><code>XML_PI</code></td><td>5</td><td>Processing instruction (<code>cTag</code> holds the target, <code>cText</code> the data)</td></tr><tr><td><code>XML_DOCUMENT</code></td><td>6</td><td>Defined for completeness; not created by the parser</td></tr></tbody></table></div>
+<h3 id="p-api-xmlnode-properties">Properties<a class="anchor" href="#p-api-xmlnode-properties">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Property</th><th>Description</th></tr></thead><tbody><tr><td><code>nType</code></td><td>Node type constant</td></tr><tr><td><code>cTag</code></td><td>Tag name (elements) or target (processing instructions)</td></tr><tr><td><code>cText</code></td><td>Text content (text, comment, CDATA, processing instruction)</td></tr><tr><td><code>aAttrs</code></td><td>Attributes list of <code>[name, value]</code> pairs</td></tr><tr><td><code>aChildren</code></td><td>Child nodes list</td></tr><tr><td><code>oParent</code></td><td>Parent node (not set by the parser or <code>addChild()</code>, so it is <code>NULL</code> unless you assign it)</td></tr></tbody></table></div>
+<p>Text nodes are part of <code>aChildren</code>, including whitespace between elements. Methods that work by index (<code>childCount()</code>, <code>childAt()</code>, <code>firstChild()</code>, <code>lastChild()</code>, <code>removeChild()</code>) count these text nodes too; use <code>elements()</code> or <code>elementCount()</code> to work with elements only.</p>
+<h3 id="p-api-xmlnode-text-and-attributes">Text and Attributes<a class="anchor" href="#p-api-xmlnode-text-and-attributes">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>tag()</code></td><td>Get tag name</td></tr><tr><td><code>text()</code></td><td>Get the text of the node and all descendants (text and CDATA; comments are excluded)</td></tr><tr><td><code>directText()</code></td><td>Get only the text of direct text children</td></tr><tr><td><code>attr(cName)</code></td><td>Get attribute value (empty string if not found)</td></tr><tr><td><code>hasAttr(cName)</code></td><td>Check if attribute exists</td></tr><tr><td><code>setAttr(cName, cValue)</code></td><td>Set or update attribute</td></tr><tr><td><code>removeAttr(cName)</code></td><td>Remove attribute</td></tr><tr><td><code>attrs()</code></td><td>Get all attributes as <code>[name, value]</code> pairs</td></tr><tr><td><code>attrCount()</code></td><td>Count attributes</td></tr></tbody></table></div>
+<h3 id="p-api-xmlnode-child-navigation">Child Navigation<a class="anchor" href="#p-api-xmlnode-child-navigation">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>child(cTagName)</code></td><td>Get first child element with the tag (<code>NULL</code> if not found)</td></tr><tr><td><code>children(cTagName)</code></td><td>Get all child elements with the tag</td></tr><tr><td><code>childAt(nIndex)</code></td><td>Get child node by index, 1-based (<code>NULL</code> if out of range)</td></tr><tr><td><code>childCount()</code></td><td>Count all child nodes (including text nodes)</td></tr><tr><td><code>elementCount()</code></td><td>Count element children only</td></tr><tr><td><code>elements()</code></td><td>Get all element children</td></tr><tr><td><code>firstChild()</code></td><td>Get first child node (<code>NULL</code> if none)</td></tr><tr><td><code>lastChild()</code></td><td>Get last child node (<code>NULL</code> if none)</td></tr><tr><td><code>parent()</code></td><td>Get <code>oParent</code> (see Properties)</td></tr></tbody></table></div>
+<h3 id="p-api-xmlnode-deep-search">Deep Search<a class="anchor" href="#p-api-xmlnode-deep-search">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>find(cTagName)</code></td><td>Find first element with the tag: direct children are checked first, then each child's subtree (<code>NULL</code> if not found)</td></tr><tr><td><code>findAll(cTagName)</code></td><td>Find all descendant elements with the tag, in document order</td></tr><tr><td><code>findByAttr(cAttrName, cAttrValue)</code></td><td>Find first element with the attribute value, starting with the node itself (<code>NULL</code> if not found)</td></tr><tr><td><code>findAllByAttr(cAttrName, cAttrValue)</code></td><td>Find all elements with the attribute value, including the node itself</td></tr><tr><td><code>findByText(cSearchText)</code></td><td>Find the first descendant element whose <code>text()</code> contains the search text (case-sensitive; returns the outermost match)</td></tr></tbody></table></div>
+<h3 id="p-api-xmlnode-xpath-like-queries">XPath-like Queries<a class="anchor" href="#p-api-xmlnode-xpath-like-queries">#</a></h3>
+<p><code>xpath(cPath)</code> supports a small subset of XPath:</p>
+<div class="tablewrap"><table><thead><tr><th>Pattern</th><th>Example</th><th>Result</th></tr></thead><tbody><tr><td><code>tag</code></td><td><code>xpath("book")</code></td><td>List of direct child elements with the tag</td></tr><tr><td><code>tag1/tag2</code></td><td><code>xpath("books/book")</code></td><td>Follows the first <code>tag1</code> child, then applies the rest of the path (<code>NULL</code> if a step is not found)</td></tr><tr><td><code>//tag</code></td><td><code>xpath("//title")</code></td><td>List of all descendant elements with the tag</td></tr><tr><td><code>tag[@attr='val']</code></td><td><code>xpath("book[@id='1']")</code></td><td>List of direct child elements with the tag and attribute value</td></tr></tbody></table></div>
+<p>The attribute filter works only on direct children and cannot be combined with a path (<code>books/book[@id='1']</code> returns an empty list). An empty path returns <code>NULL</code>.</p>
+<h3 id="p-api-xmlnode-modification">Modification<a class="anchor" href="#p-api-xmlnode-modification">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addChild(oChild)</code></td><td>Append a child node</td></tr><tr><td><code>removeChild(nIndex)</code></td><td>Remove child node by index (text nodes count)</td></tr><tr><td><code>removeChildByTag(cTagName)</code></td><td>Remove first child element with the tag</td></tr><tr><td><code>setText(cNewText)</code></td><td>Remove direct text children and append one text node</td></tr></tbody></table></div>
+<p>All modification methods return <code>self</code>.</p>
+<h3 id="p-api-xmlnode-output">Output<a class="anchor" href="#p-api-xmlnode-output">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>toXml()</code></td><td>Pretty-printed XML string with two-space indentation</td></tr><tr><td><code>toXmlCompact()</code></td><td>XML string without indentation; text is kept exactly as parsed</td></tr><tr><td><code>toXmlCustom(cIndStr)</code></td><td>Pretty-printed XML string with a custom indent string</td></tr><tr><td><code>saveToFile(cFileName)</code></td><td>Save <code>toXml()</code> with an XML declaration; returns true if the file exists</td></tr><tr><td><code>printTree()</code></td><td>Print the tree to the screen (whitespace-only text and processing instructions are not shown)</td></tr></tbody></table></div>
+<p>In pretty-printed output, text is trimmed with <code>xmlTrim()</code>, whitespace-only text (spaces, tabs, line breaks) is dropped, and an element whose only child is a text shorter than 60 characters is written on one line. This means a parsed pretty-printed document is saved again without extra blank lines.</p>
+<div class="pager"><a href="#p-api-xmlwriter"><small>Previous</small>XMLWriter</a><span></span></div>
+<footer class="site">XMLLib - XML for Ring, made with ringdoc.</footer>
+</article></section></main>
+<script>/* a short code block stays on one page; a long one may be split */
+document.querySelectorAll('.code').forEach(function (c) { if (c.offsetHeight < 480) { c.classList.add('keep'); } });</script></body></html>

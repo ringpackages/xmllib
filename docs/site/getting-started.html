@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · XMLLib</title>
+<meta name="description" content="Install the package, see what it makes and build and parse the first documents.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">X</span>XMLLib<small>XML builder and parser for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html" class="cur">Getting started</a>
+<a href="examples.html">Usage examples</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-functions.html">Functions and XMLParser</a>
+<a href="api-xmlwriter.html">XMLWriter</a>
+<a href="api-xmlnode.html">XMLNode</a>
+</nav>
+<main>
+<article>
+<h1>Getting started</h1><p class="lead">Install the package, see what it makes and build and parse the first documents.</p>
+<h2 id="install">Install<a class="anchor" href="#install">#</a></h2>
+<p>Install the package with <strong>RingPM</strong>, the Ring package manager, in one step:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>ringpm install xmllib from ringpackages</code></pre></div>
+<h2 id="screen-shots">Screen shots<a class="anchor" href="#screen-shots">#</a></h2>
+<figure class="shot"><img src="img/xmllib_shot1.png" alt="Screen Shot 1" loading="lazy"><figcaption>Screen Shot 1</figcaption></figure>
+<figure class="shot"><img src="img/xmllib_shot2.png" alt="Screen Shot 2" loading="lazy"><figcaption>Screen Shot 2</figcaption></figure>
+<h2 id="quick-start">Quick start<a class="anchor" href="#quick-start">#</a></h2>
+<h2 id="build-xml">Build XML<a class="anchor" href="#build-xml">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">addDeclaration</span>()
+oXml.<span class="f">startElement</span>(<span class="s">"person"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"name"</span>, <span class="s">"Adam"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"age"</span>, <span class="s">"30"</span>)
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">save</span>(<span class="s">"person.xml"</span>)</code></pre></div>
+<h2 id="parse-xml">Parse XML<a class="anchor" href="#parse-xml">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+oRoot = xmlParseFile(<span class="s">"person.xml"</span>)
+? oRoot.<span class="f">child</span>(<span class="s">"name"</span>).<span class="f">text</span>()     <span class="c"># Output: Adam</span>
+? oRoot.<span class="f">child</span>(<span class="s">"age"</span>).<span class="f">text</span>()      <span class="c"># Output: 30</span></code></pre></div>
+<h2 id="quick-functions">Quick Functions<a class="anchor" href="#quick-functions">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># Quick XML string</span>
+cXml = quickXML(<span class="s">"person"</span>, [[<span class="s">"name"</span>, <span class="s">"Adam"</span>], [<span class="s">"age"</span>, <span class="s">"30"</span>]])
+
+<span class="c"># Quick XML file</span>
+quickXMLFile(<span class="s">"person.xml"</span>, <span class="s">"person"</span>, [[<span class="s">"name"</span>, <span class="s">"Adam"</span>], [<span class="s">"age"</span>, <span class="s">"30"</span>]])
+
+<span class="c"># Parse string</span>
+oRoot = xmlParse(<span class="s">"&lt;root&gt;&lt;item&gt;Hello&lt;/item&gt;&lt;/root&gt;"</span>)
+
+<span class="c"># Parse file</span>
+oRoot = xmlParseFile(<span class="s">"person.xml"</span>)
+
+<span class="c"># Escape/Unescape</span>
+? xmlEscape(<span class="s">"Tom &amp; Jerry &lt;2&gt;"</span>)       <span class="c"># Output: Tom &amp;amp; Jerry &amp;lt;2&amp;gt;</span>
+? xmlUnescape(<span class="s">"Tom &amp;amp; Jerry"</span>)     <span class="c"># Output: Tom &amp; Jerry</span>
+
+<span class="c"># XML to Ring list and back</span>
+aData = xmlToList(<span class="s">"&lt;root&gt;&lt;item&gt;Hello&lt;/item&gt;&lt;/root&gt;"</span>)
+cXml = listToXML(aData)              <span class="c"># Output: &lt;root&gt;&lt;item&gt;Hello&lt;/item&gt;&lt;/root&gt;</span></code></pre></div>
+<div class="pager"><a href="index.html"><small>Previous</small>Overview</a><a class="next" href="examples.html"><small>Next</small>Usage examples</a></div>
+<footer class="site">XMLLib - XML for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

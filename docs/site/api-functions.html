@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions and XMLParser · XMLLib</title>
+<meta name="description" content="The quick functions, the list format and the parser class.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">X</span>XMLLib<small>XML builder and parser for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html">Usage examples</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-functions.html" class="cur">Functions and XMLParser</a>
+<a href="api-xmlwriter.html">XMLWriter</a>
+<a href="api-xmlnode.html">XMLNode</a>
+</nav>
+<main>
+<article>
+<h1>Functions and XMLParser</h1><p class="lead">The quick functions, the list format and the parser class.</p>
+<h2 id="quick-functions">Quick Functions<a class="anchor" href="#quick-functions">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>quickXML(cRootTag, aChildrenList)</code></td><td>Return a pretty-printed XML string: a root element containing one element per <code>[tag, text]</code> pair (no declaration)</td></tr><tr><td><code>quickXMLFile(cFileName, cRootTag, aChildrenList)</code></td><td>Same as <code>quickXML()</code> with an XML declaration, saved to a file; returns true if the file exists</td></tr><tr><td><code>xmlParse(cXml)</code></td><td>Parse an XML string; returns the root <code>XMLNode</code>, or <code>NULL</code> if there is no root element</td></tr><tr><td><code>xmlParseFile(cFileName)</code></td><td>Parse an XML file; prints an error and returns <code>NULL</code> if the file is not found</td></tr><tr><td><code>xmlEscape(cStr)</code></td><td>Escape <code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>"</code> and <code>'</code> (non-string values are converted to strings first)</td></tr><tr><td><code>xmlUnescape(cStr)</code></td><td>Convert <code>&amp;lt;</code>, <code>&amp;gt;</code>, <code>&amp;quot;</code>, <code>&amp;apos;</code> and <code>&amp;amp;</code> back to characters (numeric references such as <code>&amp;#65;</code> are left as is)</td></tr><tr><td><code>xmlTrim(cStr)</code></td><td>Remove leading and trailing spaces, tabs and line breaks</td></tr><tr><td><code>xmlToList(cXml)</code></td><td>Convert XML to a Ring list (see below); returns <code>[]</code> if parsing fails</td></tr><tr><td><code>listToXML(aList)</code></td><td>Convert a list produced by <code>xmlToList()</code> back to a compact XML string</td></tr></tbody></table></div>
+<h3 id="list-format">List Format<a class="anchor" href="#list-format">#</a></h3>
+<p><code>xmlToList()</code> converts each element to a list with three keys, and each text node to a plain string:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>[ :tag = <span class="s">"order"</span>, :attrs = [[<span class="s">"id"</span>, <span class="s">"1001"</span>]], :children = [ <span class="s">"text"</span>, [ :tag = ... ], ... ] ]</code></pre></div>
+<p>Whitespace text between elements is kept as string children. Comments, CDATA sections and processing instruction data are not preserved by the conversion.</p>
+<h2 id="xmlparser-class">XMLParser Class<a class="anchor" href="#xmlparser-class">#</a></h2>
+<p>Thin wrapper over the parse functions.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>parseString(cXml)</code></td><td>Same as <code>xmlParse(cXml)</code></td></tr><tr><td><code>parseFile(cFileName)</code></td><td>Same as <code>xmlParseFile(cFileName)</code></td></tr></tbody></table></div>
+<p><strong>Supports:</strong> Elements, attributes (double or single quotes, or no value), text, comments, CDATA, processing instructions, nested structures, and entity unescaping in text and attribute values. A UTF-8 BOM, the XML declaration, and comments, processing instructions and DOCTYPE before the root element are skipped.</p>
+<div class="pager"><a href="samples.html"><small>Previous</small>Samples</a><a class="next" href="api-xmlwriter.html"><small>Next</small>XMLWriter</a></div>
+<footer class="site">XMLLib - XML for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

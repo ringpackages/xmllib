@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usage examples · XMLLib</title>
+<meta name="description" content="A configuration file, data exchange, an RSS feed, a SOAP message, parse and modify, search and filter.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">X</span>XMLLib<small>XML builder and parser for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html" class="cur">Usage examples</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-functions.html">Functions and XMLParser</a>
+<a href="api-xmlwriter.html">XMLWriter</a>
+<a href="api-xmlnode.html">XMLNode</a>
+</nav>
+<main>
+<article>
+<h1>Usage examples</h1><p class="lead">A configuration file, data exchange, an RSS feed, a SOAP message, parse and modify, search and filter.</p>
+<h2 id="example-1-configuration-file">Example 1: Configuration File<a class="anchor" href="#example-1-configuration-file">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># Write config</span>
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">addDeclaration</span>()
+oXml.<span class="f">startElement</span>(<span class="s">"config"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"host"</span>, <span class="s">"localhost"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"port"</span>, <span class="s">"8080"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"debug"</span>, <span class="s">"false"</span>)
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">save</span>(<span class="s">"config.xml"</span>)
+
+<span class="c"># Read config</span>
+oConf = xmlParseFile(<span class="s">"config.xml"</span>)
+cHost = oConf.<span class="f">child</span>(<span class="s">"host"</span>).<span class="f">text</span>()
+cPort = oConf.<span class="f">child</span>(<span class="s">"port"</span>).<span class="f">text</span>()</code></pre></div>
+<h2 id="example-2-data-exchange">Example 2: Data Exchange<a class="anchor" href="#example-2-data-exchange">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+<span class="c"># Build order XML</span>
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">startElementAttrs</span>(<span class="s">"order"</span>, [[<span class="s">"id"</span>, <span class="s">"1001"</span>]])
+oXml.<span class="f">addElement</span>(<span class="s">"customer"</span>, <span class="s">"Ring Developer"</span>)
+oXml.<span class="f">startElement</span>(<span class="s">"items"</span>)
+<span class="k">for</span> aItem <span class="k">in</span> [[<span class="s">"Keyboard"</span>, <span class="s">"49.99"</span>], [<span class="s">"Mouse"</span>, <span class="s">"29.99"</span>]]
+    oXml.<span class="f">addElementAttrs</span>(<span class="s">"item"</span>, aItem[<span class="n">1</span>], [[<span class="s">"price"</span>, aItem[<span class="n">2</span>]]])
+<span class="k">next</span>
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">save</span>(<span class="s">"order.xml"</span>)</code></pre></div>
+<h2 id="example-3-rss-feed">Example 3: RSS Feed<a class="anchor" href="#example-3-rss-feed">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">addDeclaration</span>()
+oXml.<span class="f">startElementAttrs</span>(<span class="s">"rss"</span>, [[<span class="s">"version"</span>, <span class="s">"2.0"</span>]])
+oXml.<span class="f">startElement</span>(<span class="s">"channel"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"title"</span>, <span class="s">"My Blog"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"link"</span>, <span class="s">"https://example.com"</span>)
+
+oXml.<span class="f">startElement</span>(<span class="s">"item"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"title"</span>, <span class="s">"First Post"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"description"</span>, <span class="s">"Hello World!"</span>)
+oXml.<span class="f">endElement</span>()
+
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">save</span>(<span class="s">"feed.xml"</span>)</code></pre></div>
+<h2 id="example-4-soap-message">Example 4: SOAP Message<a class="anchor" href="#example-4-soap-message">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+oXml = <span class="k">new</span> <span class="t">XMLWriter</span>
+oXml.<span class="f">addDeclaration</span>()
+oXml.<span class="f">startElementNS</span>(<span class="s">"soap"</span>, <span class="s">"Envelope"</span>, 
+    <span class="s">"http://schemas.xmlsoap.org/soap/envelope/"</span>)
+oXml.<span class="f">startElement</span>(<span class="s">"soap:Body"</span>)
+oXml.<span class="f">startElement</span>(<span class="s">"GetProduct"</span>)
+oXml.<span class="f">addElement</span>(<span class="s">"ProductId"</span>, <span class="s">"12345"</span>)
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">endElement</span>()
+oXml.<span class="f">save</span>(<span class="s">"request.xml"</span>)</code></pre></div>
+<h2 id="example-5-parse-and-modify">Example 5: Parse and Modify<a class="anchor" href="#example-5-parse-and-modify">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+oRoot = xmlParseFile(<span class="s">"config.xml"</span>)
+oRoot.<span class="f">child</span>(<span class="s">"debug"</span>).<span class="f">setText</span>(<span class="s">"true"</span>)
+oRoot.<span class="f">setAttr</span>(<span class="s">"modified"</span>, <span class="s">"2026-02-04"</span>)
+oRoot.<span class="f">saveToFile</span>(<span class="s">"config_updated.xml"</span>)</code></pre></div>
+<h2 id="example-6-search-and-filter">Example 6: Search and Filter<a class="anchor" href="#example-6-search-and-filter">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"xmllib.ring"</span>
+
+oRoot = xmlParseFile(<span class="s">"catalog.xml"</span>)
+
+<span class="c"># Find all products over $50</span>
+aProducts = oRoot.<span class="f">findAll</span>(<span class="s">"product"</span>)
+<span class="k">for</span> oProd <span class="k">in</span> aProducts
+    nPrice = number(oProd.<span class="f">child</span>(<span class="s">"price"</span>).<span class="f">text</span>())
+    <span class="k">if</span> nPrice &gt; <span class="n">50</span>
+        ? oProd.<span class="f">child</span>(<span class="s">"name"</span>).<span class="f">text</span>() + <span class="s">": $"</span> + oProd.<span class="f">child</span>(<span class="s">"price"</span>).<span class="f">text</span>()
+    <span class="k">ok</span>
+<span class="k">next</span></code></pre></div>
+<div class="pager"><a href="getting-started.html"><small>Previous</small>Getting started</a><a class="next" href="samples.html"><small>Next</small>Samples</a></div>
+<footer class="site">XMLLib - XML for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

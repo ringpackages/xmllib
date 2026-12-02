@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · XMLLib</title>
+<meta name="description" content="Build and parse XML documents in pure Ring.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">X</span>XMLLib<small>XML builder and parser for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html" class="cur">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html">Usage examples</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-functions.html">Functions and XMLParser</a>
+<a href="api-xmlwriter.html">XMLWriter</a>
+<a href="api-xmlnode.html">XMLNode</a>
+</nav>
+<main>
+<article>
+
+<h2 id="introduction">Introduction<a class="anchor" href="#introduction">#</a></h2>
+<p>XMLLib is a pure Ring library for building and parsing XML documents.</p>
+<p>It requires no external dependencies and works on Windows, Linux, and macOS.</p>
+<h2 id="features">Features<a class="anchor" href="#features">#</a></h2>
+<ul><li>Build XML documents with the <code>XMLWriter</code> class</li><li>Parse XML strings and files into a tree of <code>XMLNode</code> objects (<code>xmlParse()</code>, <code>xmlParseFile()</code> or the <code>XMLParser</code> class)</li><li>Navigate the tree: child elements by tag, by index, first/last child</li><li>Deep search by tag name, attribute value, or text content</li><li>XPath-like queries (simplified subset)</li><li>Pretty-printed output with configurable indentation</li><li>XML declaration and processing instructions</li><li>CDATA sections and comments</li><li>Namespace-prefixed elements with <code>xmlns</code> declarations</li><li>Attribute handling (get, set, remove, check)</li><li>Escaping and unescaping of the five standard XML entities</li><li>Save to file and load from file</li><li>Convert XML to Ring lists and back</li><li>Modify parsed trees (add/remove children, change text, update attributes)</li><li>Tree visualization for debugging</li></ul>
+<h2 id="where-to-go-next">Where to go next<a class="anchor" href="#where-to-go-next">#</a></h2>
+<ul><li><a href="getting-started.html">Getting started</a>: install, the first documents and the quick functions.</li><li><a href="examples.html">Usage examples</a>: configuration, data exchange, RSS, SOAP, modify and search.</li><li><a href="samples.html">Samples</a>: the 22 programs of the package.</li><li>API reference: <a href="api-functions.html">Functions and XMLParser</a>, <a href="api-xmlwriter.html">XMLWriter</a>, <a href="api-xmlnode.html">XMLNode</a>.</li></ul>
+<h2 id="license">License<a class="anchor" href="#license">#</a></h2>
+<p>MIT License.</p>
+<div class="pager"><span></span><a class="next" href="getting-started.html"><small>Next</small>Getting started</a></div>
+<footer class="site">XMLLib - XML for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

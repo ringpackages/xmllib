@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XMLWriter · XMLLib</title>
+<meta name="description" content="Build XML documents: elements, attributes, text, comments, CDATA, namespaces and output.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">X</span>XMLLib<small>XML builder and parser for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html">Usage examples</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-functions.html">Functions and XMLParser</a>
+<a href="api-xmlwriter.html" class="cur">XMLWriter</a>
+<a href="api-xmlnode.html">XMLNode</a>
+</nav>
+<main>
+<article>
+<h1>XMLWriter</h1><p class="lead">Build XML documents: elements, attributes, text, comments, CDATA, namespaces and output.</p>
+<h2 id="xmlwriter-class">XMLWriter Class<a class="anchor" href="#xmlwriter-class">#</a></h2>
+<p>Build XML documents with optional pretty-printing. Output is collected in memory until you call <code>output()</code> or <code>save()</code>.</p>
+<h3 id="configuration">Configuration<a class="anchor" href="#configuration">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setIndent(cNewIndent)</code></td><td>Set indentation string (default: two spaces)</td></tr><tr><td><code>setPrettyPrint(lFlag)</code></td><td>Enable/disable indentation and line breaks (default: true); affects content added after the call</td></tr><tr><td><code>setVersion(cVer)</code></td><td>Set XML version used by the declaration (default: "1.0")</td></tr><tr><td><code>setEncoding(cEnc)</code></td><td>Set encoding used by the declaration (default: "UTF-8")</td></tr><tr><td><code>setStandalone(lFlag)</code></td><td>Add <code>standalone="yes"</code> to the declaration created by <code>addDeclaration()</code></td></tr></tbody></table></div>
+<h3 id="declaration-and-processing-instructions">Declaration and Processing Instructions<a class="anchor" href="#declaration-and-processing-instructions">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addDeclaration()</code></td><td>Add <code>&lt;?xml version="..." encoding="..."?&gt;</code> declaration</td></tr><tr><td><code>addPI(cTarget, cPIData)</code></td><td>Add processing instruction <code>&lt;?target data?&gt;</code></td></tr></tbody></table></div>
+<h3 id="elements">Elements<a class="anchor" href="#elements">#</a></h3>
+<p>Attribute lists are lists of <code>[name, value]</code> pairs. Text and attribute values are escaped.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>startElement(cTag)</code></td><td>Open element (must close with <code>endElement()</code>)</td></tr><tr><td><code>startElementAttrs(cTag, aAttrs)</code></td><td>Open element with attributes</td></tr><tr><td><code>endElement()</code></td><td>Close most recent open element (prints a warning if none is open)</td></tr><tr><td><code>addElement(cTag, cText)</code></td><td>Add complete element with text</td></tr><tr><td><code>addElementAttrs(cTag, cText, aAttrs)</code></td><td>Add element with attributes and text</td></tr><tr><td><code>addEmptyElement(cTag)</code></td><td>Add self-closing element <code>&lt;tag/&gt;</code></td></tr><tr><td><code>addEmptyElementAttrs(cTag, aAttrs)</code></td><td>Add self-closing element with attributes</td></tr><tr><td><code>addRawElement(cTag, cRawContent)</code></td><td>Add element with unescaped content</td></tr></tbody></table></div>
+<h3 id="text-comments-cdata">Text, Comments, CDATA<a class="anchor" href="#text-comments-cdata">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addText(cText)</code></td><td>Add escaped text content on its own line</td></tr><tr><td><code>addRawText(cText)</code></td><td>Add unescaped text as is (no indentation or line break)</td></tr><tr><td><code>addComment(cText)</code></td><td>Add <code>&lt;!-- comment --&gt;</code></td></tr><tr><td><code>addCDATA(cText)</code></td><td>Add <code>&lt;![CDATA[...]]&gt;</code></td></tr></tbody></table></div>
+<h3 id="namespaces">Namespaces<a class="anchor" href="#namespaces">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>startElementNS(cPrefix, cLocalName, cNSURI)</code></td><td>Open <code>&lt;prefix:localName xmlns:prefix="uri"&gt;</code> (close with <code>endElement()</code>)</td></tr><tr><td><code>addElementNS(cPrefix, cLocalName, cText)</code></td><td>Add <code>&lt;prefix:localName&gt;text&lt;/prefix:localName&gt;</code> (no <code>xmlns</code> declaration)</td></tr></tbody></table></div>
+<h3 id="convenience">Convenience<a class="anchor" href="#convenience">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addElements(aList)</code></td><td>Add one element per <code>[tag, text]</code> pair</td></tr><tr><td><code>addFromList(cTag, aList)</code></td><td>Add element <code>cTag</code> with children from <code>[tag, value]</code> pairs: a string value adds an element, a list value adds a nested structure (other values are skipped)</td></tr><tr><td><code>addListAsElements(cTag, aItems)</code></td><td>Add one <code>cTag</code> element for each item (items are converted to strings)</td></tr></tbody></table></div>
+<h3 id="output-and-state">Output and State<a class="anchor" href="#output-and-state">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>output()</code></td><td>Return the XML as a string</td></tr><tr><td><code>toString()</code></td><td>Alias for <code>output()</code></td></tr><tr><td><code>save(cFileName)</code></td><td>Save to file, adding a declaration if <code>addDeclaration()</code> was not called; returns true if the file exists</td></tr><tr><td><code>count()</code></td><td>Return the number of open elements</td></tr><tr><td><code>closeAll()</code></td><td>Close all open elements</td></tr><tr><td><code>reset()</code></td><td>Clear the content and open elements (settings are kept)</td></tr></tbody></table></div>
+<p>The configuration and building methods (including <code>closeAll()</code> and <code>reset()</code>) return <code>self</code>, so they can be chained. <code>output()</code>, <code>toString()</code>, <code>save()</code> and <code>count()</code> return values.</p>
+<div class="pager"><a href="api-functions.html"><small>Previous</small>Functions and XMLParser</a><a class="next" href="api-xmlnode.html"><small>Next</small>XMLNode</a></div>
+<footer class="site">XMLLib - XML for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
